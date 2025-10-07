@@ -1,0 +1,48 @@
+.contact {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1.5px solid black;
+    font-size: 16px;
+    border-radius: 5px;
+    background-color: rgb(128, 128, 128, 0.5);
+    color: black;
+    cursor: pointer;
+    margin-bottom: 10px;
+}
+
+.contactInfo {
+    display: flex;
+    gap: 10px;
+    flex-direction: column;
+}
+
+.contactName {
+    font-weight: bold;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 5px;
+}
+
+.contactPhone {
+    font-weight: bold;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 5px;
+}
+
+.button {
+    background-color: #ea6161;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 5px 10px;
+    cursor: pointer;
+}
+
+.button:hover {
+    background-color: #b42f2a;
+}
