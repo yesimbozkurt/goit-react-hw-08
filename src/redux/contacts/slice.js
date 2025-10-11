@@ -1,5 +1,6 @@
 import { createSelector, createSlice } from "@reduxjs/toolkit";
 import { fetchContacts, addContact, deleteContact } from "./operations";
+import { logOut } from "../auth/operations";
 
 const initialState = {
     items: [],
@@ -7,64 +8,60 @@ const initialState = {
     error: null,
 };
 
+const handlePending = state => {
+    state.isLoading = true;
+};
+
+const handleRejected = (state, action) => {
+    state.isLoading = false;
+    state.error = action.payload;
+};
+
 const contactsSlice = createSlice({
     name: "contacts",
     initialState,
     extraReducers: builder => {
         builder
-            .addCase(fetchContacts.pending, (state) => {
-                state.isLoading = true;
-            })
+            .addCase(fetchContacts.pending, handlePending)
             .addCase(fetchContacts.fulfilled, (state, action) => {
                 state.isLoading = false;
                 state.error = null;
                 state.items = action.payload;
             })
-            .addCase(fetchContacts.rejected, (state, action) => {
-                state.isLoading = false;
-                state.error = action.payload;
-            })
-            .addCase(addContact.pending, (state) => {
-                state.isLoading = true;
-            })
+            .addCase(fetchContacts.rejected, handleRejected)
+            .addCase(addContact.pending, handlePending)
             .addCase(addContact.fulfilled, (state, action) => {
                 state.isLoading = false;
                 state.error = null;
                 state.items.push(action.payload);
             })
-            .addCase(addContact.rejected, (state, action) => {
-                state.isLoading = false;
-                state.error = action.payload;
-            })
-            .addCase(deleteContact.pending, (state) => {
-                state.isLoading = true;
-            })
+            .addCase(addContact.rejected, handleRejected)
+            .addCase(deleteContact.pending, handlePending)
             .addCase(deleteContact.fulfilled, (state, action) => {
                 state.isLoading = false;
                 state.error = null;
                 const index = state.items.findIndex(contact => contact.id === action.payload);
                 state.items.splice(index, 1);
             })
-            .addCase(deleteContact.rejected, (state, action) => {
+            .addCase(deleteContact.rejected, handleRejected)
+            .addCase(logOut.fulfilled, (state) => {
+                state.items = [];
+                state.error = null;
                 state.isLoading = false;
-                state.error = action.payload;
-            })
-
+            });
     },
     reducers: {},
 });
 
 export const selectContacts = (state) => state.contacts.items;
-export const selectFilter = (state) => state.filters.search;
+export const selectNameFilter = (state) => state.filters.name;
 
 export const selectFilteredContacts = createSelector(
-    [selectContacts, selectFilter],
-    (contacts, filter) => {
-        const normalizedFilter = filter ? filter.toLowerCase() : '';
-        return contacts.filter(contact =>
-            contact.name.toLowerCase().includes(normalizedFilter)
-        );
-    }
+    [selectContacts, selectNameFilter],
+    (contacts, nameFilter) =>
+        contacts.filter(contact =>
+            contact.name.toLowerCase().includes(nameFilter.toLowerCase())
+        )
 );
 
 export const { fetchContactsRequest, fetchContactsSuccess, fetchContactsError } = contactsSlice.actions;

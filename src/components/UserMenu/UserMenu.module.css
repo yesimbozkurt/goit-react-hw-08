@@ -1,0 +1,22 @@
+.userMenu {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.5rem 1rem;
+    background-color: #f5f5f5;
+    border-radius: 8px;
+}
+
+.userInfo {
+    font-weight: 500;
+    color: #333;
+}
+
+.logoutButton {
+    background-color: #ff4d4d;
+    color: white;
+    border: none;
+    padding: 0.4rem 0.8rem;
+    border-radius: 4px;
+    cursor: pointer;
+}

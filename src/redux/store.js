@@ -1,20 +1,21 @@
-
 import { configureStore } from '@reduxjs/toolkit'
 import { combineReducers } from 'redux'
 import storage from 'redux-persist/lib/storage'
 import { persistReducer, persistStore } from 'redux-persist'
-import filtersReducer from './filtersSlice'
-import contactsReducer from './contactsSlice'
+import authReducer from './auth/slice'
+import contactsReducer from './contacts/slice'
+import filtersReducer from './filters/slice'
 
-const contactsPersistConfig = {
-    key: "contacts",
+const authPersistConfig = {
+    key: 'auth',
     storage,
-    whitelist: ["items"],
-};
+    whitelist: ['token', 'user'],
+}
 
 const rootReducer = combineReducers({
-    contacts: persistReducer(contactsPersistConfig, contactsReducer),
-    filters: filtersReducer,
+    contacts: persistReducer(contactsReducer),
+    filters: persistReducer(filtersReducer),
+    auth: persistReducer(authPersistConfig, authReducer),
 });
 
 export const store = configureStore({

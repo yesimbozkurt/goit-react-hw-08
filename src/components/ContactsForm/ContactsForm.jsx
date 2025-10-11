@@ -1,6 +1,6 @@
 import React from 'react'
 import { useDispatch } from 'react-redux';
-import { addContact } from '../redux/operations';
+import { addContact } from '../../redux/operations';
 import { Formik, Form, Field, ErrorMessage } from 'formik';
 import 'izitoast/dist/css/iziToast.min.css';
 import toast from 'izitoast';

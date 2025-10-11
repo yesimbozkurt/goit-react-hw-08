@@ -1,10 +1,10 @@
 import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { selectFilteredContacts } from '../redux/contactsSlice';
-import Contact from './Contact';
+import { selectFilteredContacts } from '../../redux/contactsSlice';
+import Contact from '../Contact/Contact';
 import css from './ContactsList.module.css';
 import { LuLoaderCircle } from 'react-icons/lu';
-import { fetchContacts } from '../redux/operations';
+import { fetchContacts } from '../../redux/operations';
 
 const ContactsList = () => {
     const contacts = useSelector(selectFilteredContacts);

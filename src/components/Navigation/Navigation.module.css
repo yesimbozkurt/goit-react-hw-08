@@ -1,0 +1,30 @@
+.navigation {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    padding: 1rem;
+}
+
+.navLink {
+    text-decoration: none;
+    color: #333;
+    font-weight: bold;
+}
+
+.navLink.active {
+    color: #007bff;
+}
+
+.navUser {
+    margin-left: auto;
+    font-style: italic;
+}
+
+.navButton {
+    margin-left: 1rem;
+    padding: 0.5rem 1rem;
+    background-color: #ff4d4d;
+    color: white;
+    border: none;
+    cursor: pointer;
+}

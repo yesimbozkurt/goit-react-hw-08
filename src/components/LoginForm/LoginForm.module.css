@@ -1,0 +1,15 @@
+.error {
+    color: red;
+    font-size: 0.9rem;
+    margin-top: 4px;
+}
+
+.loader {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
